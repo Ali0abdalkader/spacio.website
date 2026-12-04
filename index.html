@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SPACIO | Design & Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="#" class="logo-container" onclick="goHome()">
+            <img src="c:\Users\Hp\Desktop\SPACIO\assets\Spacio-logo.PNG" alt="SPACIO Logo">
+        </a>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+
+        <section id="home" class="page active">
+
+            <div class="hero">
+
+                <p class="eyebrow">WELCOME TO SPACIO</p>
+
+                <h1>More Than Design.</h1>
+
+                <p class="description">
+                    A Visual Language For Brands And Spaces.
+                </p>
+
+                <div class="services">
+
+                    <button class="service-btn design"
+                        onclick="openPage('design')">
+
+                        <span class="number">01</span>
+                        <span class="service-name">DESIGN</span>
+                        <span class="service-description">
+                            Creative Graphic Design
+                        </span>
+                        <span class="arrow">↗</span>
+
+                    </button>
+
+                    <button class="service-btn decor"
+                        onclick="openPage('decor')">
+
+                        <span class="number">02</span>
+                        <span class="service-name">DECOR</span>
+                        <span class="service-description">
+                            Interior Design & Decor
+                        </span>
+                        <span class="arrow">↗</span>
+
+                    </button>
+
+                    <button class="service-btn montage"
+                        onclick="openPage('montage')">
+
+                        <span class="number">03</span>
+                        <span class="service-name">MONTAGE</span>
+                        <span class="service-description">
+                            Video Editing & Montage
+                        </span>
+                        <span class="arrow">↗</span>
+
+                    </button>
+
+                </div>
+
+                <div class="hero-bottom">
+                    <span>CREATIVITY IN EVERY DETAIL</span>
+                    <span>SCROLL TO EXPLORE</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PORTFOLIO -->
+
+        <section id="portfolio" class="page">
+
+            <div class="portfolio-header">
+
+                <button class="back-btn" onclick="goHome()">
+                    ← BACK TO HOME
+                </button>
+
+                <p class="eyebrow">SPACIO CREATIVE COLLECTION</p>
+
+                <h1 id="portfolio-title">DESIGN</h1>
+
+                <p id="portfolio-description"></p>
+
+            </div>
+
+            <div id="gallery" class="gallery"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- IMAGE LIGHTBOX -->
+
+    <div id="lightbox" class="lightbox"
+        onclick="closeLightbox()">
+
+        <button class="close-lightbox"
+            onclick="closeLightbox()">
+            ×
+        </button>
+
+        <img id="lightbox-image" src="" alt="Project Preview">
+
+    </div>
+
+
+    <footer>
+        <h2>SPACIO</h2>
+        <p>DESIGN & STUDIO</p>
+        <span>© 2026 ALL RIGHTS RESERVED</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
