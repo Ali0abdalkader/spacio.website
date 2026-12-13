@@ -265,81 +265,257 @@ body {
 }
 
 /* =========================
-   IMAGE GALLERY
+   SPACIO CREATIVE GALLERY
 ========================= */
 
 .gallery {
-    max-width: 1200px;
-    margin: 30px auto 100px;
-    padding: 25px;
+    width: 100%;
+    max-width: 1450px;
+    margin: 35px auto 110px;
+    padding: 30px 45px;
+
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
 }
 
 .gallery-item {
     position: relative;
     overflow: hidden;
-    background: var(--mist);
-    cursor: pointer;
-    aspect-ratio: 4 / 5;
+
+    background: #FFFFFF;
+    border: 1px solid rgba(107, 76, 109, 0.12);
+    border-radius: 5px;
+
+    box-shadow: 0 8px 25px rgba(52, 31, 53, 0.06);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease;
 }
 
-.gallery-item img {
+.gallery-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(52, 31, 53, 0.14);
+}
+
+/* =========================
+   SPACIO UNIFIED GALLERY
+========================= */
+
+.gallery-item {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--plum);
+}
+
+.gallery-item img,
+.gallery-item video {
     width: 100%;
     height: 100%;
+    flex: 1;
+    min-height: 0;
+    display: block;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    background: var(--plum);
 }
 
-.gallery-item:hover img {
-    transform: scale(1.07);
+.gallery-item .pdf-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    box-sizing: border-box;
 }
+
+/* PDF LINKS */
+
+.gallery-item a {
+    min-height: 220px;
+    padding: 35px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--plum);
+    background: linear-gradient(145deg, #FFFFFF, #EFEAE6);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    text-decoration: none;
+    letter-spacing: 2px;
+
+    transition: 0.4s ease;
+}
+
+.gallery-item a:hover {
+    background: var(--plum);
+    color: white;
+}
+
+/* PROJECT TITLES */
+
+.gallery-item p {
+    padding: 17px 18px;
+
+    color: var(--plum);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    background: white;
+}
+
+/* EMPTY GALLERY */
 
 .empty-message {
     grid-column: 1 / -1;
     text-align: center;
     padding: 100px 20px;
+
     color: var(--mauve);
     font-family: 'Cormorant Garamond', serif;
     font-size: 28px;
 }
 
+/* RESPONSIVE GALLERY */
+
+@media (max-width: 800px) {
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px;
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .gallery {
+        grid-template-columns: 1fr;
+        padding: 15px 20px;
+        gap: 22px;
+    }
+
+}
+
 /* =========================
-   LIGHTBOX
+   SPACIO PREMIUM LIGHTBOX
 ========================= */
 
 .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(25, 12, 27, 0.94);
     z-index: 100;
+
     display: none;
     justify-content: center;
     align-items: center;
-    padding: 50px;
+
+    padding: 40px;
+
+    background: rgba(25, 12, 27, 0.96);
+    backdrop-filter: blur(12px);
 }
 
 .lightbox.active {
     display: flex;
-    animation: pageEnter 0.3s ease;
+    animation: pageEnter 0.35s ease;
+}
+
+.lightbox-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .lightbox img {
-    max-width: 90%;
-    max-height: 85vh;
+    display: block;
+
+    max-width: 100%;
+    max-height: 78vh;
+
     object-fit: contain;
+
+    border-radius: 4px;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+#lightbox-title {
+    margin-top: 20px;
+
+    color: white;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    letter-spacing: 3px;
+    text-align: center;
 }
 
 .close-lightbox {
     position: absolute;
-    top: 25px;
-    right: 35px;
+    top: -45px;
+    right: 0;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     color: white;
-    background: transparent;
-    border: none;
-    font-size: 40px;
+    background: rgba(255,255,255,0.1);
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+
+    font-size: 25px;
     cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.close-lightbox:hover {
+    background: white;
+    color: var(--plum);
+    transform: rotate(90deg);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .lightbox {
+        padding: 20px;
+    }
+
+    .lightbox img {
+        max-height: 70vh;
+    }
+
+    #lightbox-title {
+        font-size: 19px;
+    }
+
+    .close-lightbox {
+        top: -45px;
+    }
+
 }
 
 /* =========================
@@ -417,4 +593,220 @@ footer span {
         max-width: 100%;
     }
 
+}
+/* =========================
+   PROJECT HOVER OVERLAY
+========================= */
+
+.gallery-item {
+    position: relative;
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(52, 31, 53, 0.0);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.45s ease,
+        background 0.45s ease;
+
+    pointer-events: none;
+}
+
+.gallery-item:hover .project-overlay {
+    opacity: 1;
+    background: rgba(52, 31, 53, 0.72);
+}
+
+.project-overlay p {
+    color: white;
+    background: transparent;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+
+    padding: 15px 25px;
+
+    transform: translateY(15px);
+
+    transition: transform 0.45s ease;
+}
+
+.gallery-item:hover .project-overlay p {
+    transform: translateY(0);
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+    .project-overlay {
+        opacity: 1;
+        background: linear-gradient(
+            transparent,
+            rgba(52, 31, 53, 0.7)
+        );
+        align-items: flex-end;
+    }
+
+    .project-overlay p {
+        width: 100%;
+        color: white;
+        text-align: center;
+        transform: none;
+    }
+}
+/* =========================
+   SPACIO PDF CARDS
+========================= */
+
+.gallery-item .pdf-card {
+    min-height: 260px;
+    width: 100%;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    text-decoration: none;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF,
+        #E8DDE9
+    );
+
+    color: var(--plum);
+
+    transition: 0.45s ease;
+}
+
+.pdf-icon {
+    width: 65px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--mauve);
+    border-radius: 8px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: var(--mauve);
+
+    transition: 0.45s ease;
+}
+
+.gallery-item .pdf-name {
+    padding: 0;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    text-align: center;
+
+    color: var(--plum);
+    background: transparent;
+
+    letter-spacing: 1px;
+}
+
+.pdf-action {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--mauve);
+
+    transition: 0.4s ease;
+}
+
+.gallery-item:hover .pdf-card {
+    background: var(--plum);
+}
+
+.gallery-item:hover .pdf-icon {
+    border-color: white;
+    color: white;
+    transform: translateY(-5px);
+}
+
+.gallery-item:hover .pdf-name {
+    color: white;
+}
+
+.gallery-item:hover .pdf-action {
+    color: var(--mist);
+    letter-spacing: 4px;
+}
+/* =========================
+   SPACIO VIDEO PREVIEW
+========================= */
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--plum);
+}
+
+.video-wrapper video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--plum);
+}
+
+.video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 50%;
+    background: rgba(52,31,53,0.75);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.35s ease;
+}
+
+.video-play-btn:hover {
+    background: white;
+    color: var(--plum);
+    transform: translate(-50%, -50%) scale(1.12);
+}
+
+.video-play-btn.playing {
+    opacity: 0;
+}
+
+.video-wrapper:hover .video-play-btn.playing {
+    opacity: 1;
+}
+
+.video-title {
+    padding: 17px 18px;
+    margin: 0;
+    color: var(--plum);
+    background: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
 }
