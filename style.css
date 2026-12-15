@@ -66,7 +66,6 @@ body {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -106,7 +105,7 @@ body {
 }
 
 /* =========================
-   SERVICE BUTTONS
+   MAIN SERVICE BUTTONS
 ========================= */
 
 .services {
@@ -121,10 +120,7 @@ body {
     min-height: 230px;
     padding: 35px 20px;
     border: 1px solid rgba(255,255,255,0.2);
-
-    /* Requested 40% rounded corners */
     border-radius: 50%;
-
     color: var(--ivory);
     cursor: pointer;
 
@@ -148,6 +144,7 @@ body {
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 50%;
     transition: 0.5s ease;
+    pointer-events: none;
 }
 
 .service-btn:hover::before {
@@ -189,14 +186,8 @@ body {
     margin-top: 18px;
 }
 
-.design {
-    background: linear-gradient(145deg, #341F35, #503551);
-}
-
-.decor {
-    background: linear-gradient(145deg, #341F35, #503551);
-}
-
+.design,
+.decor,
 .montage {
     background: linear-gradient(145deg, #341F35, #503551);
 }
@@ -229,16 +220,13 @@ body {
     position: absolute;
     top: 30px;
     left: 35px;
-
     background: transparent;
     border: 1px solid var(--mauve);
     color: var(--plum);
-
     padding: 13px 25px;
     border-radius: 50%;
     font-size: 10px;
     letter-spacing: 2px;
-
     cursor: pointer;
     transition: 0.3s;
     margin: 0;
@@ -265,7 +253,116 @@ body {
 }
 
 /* =========================
-   SPACIO CREATIVE GALLERY
+   DECOR CATEGORY BUTTONS
+========================= */
+
+.decor-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 45px;
+    max-width: 950px;
+    margin: 55px auto;
+    padding: 0 20px;
+}
+
+.decor-categories[hidden] {
+    display: none;
+}
+
+.decor-categories button {
+    position: relative;
+    width: 100%;
+    min-height: 115px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+
+    color: var(--white);
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 500;
+    cursor: pointer;
+    overflow: hidden;
+
+    background-color: var(--plum);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: transform 0.45s ease,
+                box-shadow 0.45s ease;
+}
+
+.decor-categories button::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    transition: 0.5s ease;
+    pointer-events: none;
+}
+
+.decor-categories button:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(107,76,109,0.65);
+}
+
+.decor-categories button:hover::before {
+    transform: scale(1.5);
+}
+
+.decor-categories button:nth-child(1) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/living.jpg");
+}
+
+.decor-categories button:nth-child(2) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/master-bedroom.jpg");
+}
+
+.decor-categories button:nth-child(3) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/bedroom.jpg");
+}
+
+.decor-categories button:nth-child(4) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/kitchen.jpg");
+}
+
+.decor-categories button:nth-child(5) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/bathroom.jpg");
+}
+
+.decor-categories button:nth-child(6) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/guests.jpg");
+}
+
+.decor-categories button:nth-child(7) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/dining.jpg");
+}
+
+.decor-categories button:nth-child(8) {
+    background-image:
+        linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
+        url("assets/decor-categories/commercial.jpg");
+}
+
+/* =========================
+   GALLERY
 ========================= */
 
 .gallery {
@@ -282,34 +379,21 @@ body {
 
 .gallery-item {
     position: relative;
-    overflow: hidden;
-
-    background: #FFFFFF;
-    border: 1px solid rgba(107, 76, 109, 0.12);
-    border-radius: 5px;
-
-    box-shadow: 0 8px 25px rgba(52, 31, 53, 0.06);
-
-    transition:
-        transform 0.45s ease,
-        box-shadow 0.45s ease;
-}
-
-.gallery-item:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 35px rgba(52, 31, 53, 0.14);
-}
-
-/* =========================
-   SPACIO UNIFIED GALLERY
-========================= */
-
-.gallery-item {
     height: 380px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     background: var(--plum);
+    border: 1px solid rgba(107,76,109,0.12);
+    border-radius: 5px;
+    box-shadow: 0 8px 25px rgba(52,31,53,0.06);
+    transition: transform 0.45s ease,
+                box-shadow 0.45s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(52,31,53,0.14);
 }
 
 .gallery-item img,
@@ -336,19 +420,15 @@ body {
 .gallery-item a {
     min-height: 220px;
     padding: 35px 20px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: var(--plum);
     background: linear-gradient(145deg, #FFFFFF, #EFEAE6);
-
     font-family: 'Cormorant Garamond', serif;
     font-size: 25px;
     text-decoration: none;
     letter-spacing: 2px;
-
     transition: 0.4s ease;
 }
 
@@ -357,70 +437,166 @@ body {
     color: white;
 }
 
-/* PROJECT TITLES */
-
 .gallery-item p {
     padding: 17px 18px;
-
     color: var(--plum);
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 1px;
-
     background: white;
 }
-
-/* EMPTY GALLERY */
 
 .empty-message {
     grid-column: 1 / -1;
     text-align: center;
     padding: 100px 20px;
-
     color: var(--mauve);
     font-family: 'Cormorant Garamond', serif;
     font-size: 28px;
 }
 
-/* RESPONSIVE GALLERY */
+/* =========================
+   PROJECT HOVER OVERLAY
+========================= */
 
-@media (max-width: 800px) {
-
-    .gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 20px;
-        gap: 18px;
-    }
-
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(52,31,53,0);
+    opacity: 0;
+    transition: opacity 0.45s ease,
+                background 0.45s ease;
+    pointer-events: none;
 }
 
-@media (max-width: 480px) {
+.gallery-item:hover .project-overlay {
+    opacity: 1;
+    background: rgba(52,31,53,0.72);
+}
 
-    .gallery {
-        grid-template-columns: 1fr;
-        padding: 15px 20px;
-        gap: 22px;
-    }
+.project-overlay p {
+    color: white;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    padding: 15px 25px;
+    transform: translateY(15px);
+    transition: transform 0.45s ease;
+}
 
+.gallery-item:hover .project-overlay p {
+    transform: translateY(0);
 }
 
 /* =========================
-   SPACIO PREMIUM LIGHTBOX
+   SPACIO CIRCULAR PDF CARDS
+========================= */
+
+.gallery-item {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.gallery-item .pdf-card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    height: auto;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    text-decoration: none;
+    background: linear-gradient(145deg, #FFFFFF, #E8DDE9);
+    color: var(--plum);
+
+    transition: background 0.45s ease,
+                transform 0.45s ease;
+}
+
+.pdf-icon {
+    width: 65px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--mauve);
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--mauve);
+
+    transition: 0.45s ease;
+}
+
+.gallery-item .pdf-name {
+    padding: 0;
+    background: transparent;
+    color: var(--plum);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    text-align: center;
+}
+
+.pdf-action {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--mauve);
+    transition: 0.4s ease;
+}
+
+.gallery-item:hover .pdf-card {
+    background: var(--plum);
+    transform: translateY(-7px);
+}
+
+.gallery-item:hover .pdf-icon {
+    border-color: white;
+    color: white;
+}
+
+.gallery-item:hover .pdf-name {
+    color: white;
+}
+
+.gallery-item:hover .pdf-action {
+    color: var(--mist);
+}
+
+/* =========================
+   LIGHTBOX
 ========================= */
 
 .lightbox {
     position: fixed;
     inset: 0;
     z-index: 100;
-
     display: none;
     justify-content: center;
     align-items: center;
-
     padding: 40px;
-
-    background: rgba(25, 12, 27, 0.96);
+    background: rgba(25,12,27,0.96);
     backdrop-filter: blur(12px);
 }
 
@@ -431,62 +607,70 @@ body {
 
 .lightbox-content {
     position: relative;
-
     width: 100%;
     max-width: 1100px;
     max-height: 90vh;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
-.lightbox img {
-    display: block;
+#lightbox-media {
+    width: 100%;
+    height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
+#lightbox-media img,
+#lightbox-media video {
+    display: block;
     max-width: 100%;
     max-height: 78vh;
-
     object-fit: contain;
-
     border-radius: 4px;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.35);
+}
 
-    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+#lightbox-media video {
+    width: 100%;
 }
 
 #lightbox-title {
     margin-top: 20px;
-
     color: white;
-
     font-family: 'Cormorant Garamond', serif;
     font-size: 23px;
     letter-spacing: 3px;
     text-align: center;
 }
 
+#lightbox-counter {
+    margin-top: 10px;
+    color: var(--mist);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* CLOSE BUTTON */
+
 .close-lightbox {
     position: absolute;
     top: -45px;
     right: 0;
-
     width: 38px;
     height: 38px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: white;
     background: rgba(255,255,255,0.1);
-
     border: 1px solid rgba(255,255,255,0.3);
     border-radius: 50%;
-
     font-size: 25px;
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
@@ -496,26 +680,83 @@ body {
     transform: rotate(90deg);
 }
 
+/* NAVIGATION ARROWS */
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 5;
+}
+
+.lightbox-nav:hover {
+    background: white;
+    color: var(--plum);
+}
+
+.lightbox-nav.prev {
+    left: -75px;
+}
+
+.lightbox-nav.next {
+    right: -75px;
+}
+
 /* MOBILE */
 
-@media (max-width: 600px) {
-
+@media (max-width: 768px) {
     .lightbox {
         padding: 20px;
     }
 
-    .lightbox img {
-        max-height: 70vh;
+    .lightbox-content {
+        max-height: 85vh;
+    }
+
+    #lightbox-media {
+        height: 65vh;
+    }
+
+    #lightbox-media img,
+    #lightbox-media video {
+        max-height: 65vh;
+    }
+
+    .lightbox-nav {
+        top: auto;
+        bottom: -65px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .lightbox-nav.prev {
+        left: calc(50% - 55px);
+    }
+
+    .lightbox-nav.next {
+        right: calc(50% - 55px);
+    }
+
+    .close-lightbox {
+        top: -45px;
+        right: 0;
     }
 
     #lightbox-title {
         font-size: 19px;
     }
-
-    .close-lightbox {
-        top: -45px;
-    }
-
 }
 
 /* =========================
@@ -564,10 +805,40 @@ footer span {
     }
 
     .gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 20px;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .decor-categories {
+        gap: 18px 12px;
+        padding: 0 10px;
+        margin: 30px 15px;
     }
 
+    .decor-categories button {
+        min-height: 85px;
+        font-size: 15px;
+    }
+
+    .lightbox {
+        padding: 20px;
+    }
+
+    .lightbox img {
+        max-height: 70vh;
+    }
+
+    #lightbox-title {
+        font-size: 19px;
+    }
+
+    .close-lightbox {
+        top: -45px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -583,6 +854,8 @@ footer span {
 
     .gallery {
         grid-template-columns: 1fr;
+        padding: 15px 20px;
+        gap: 22px;
     }
 
     .lightbox {
@@ -592,67 +865,19 @@ footer span {
     .lightbox img {
         max-width: 100%;
     }
-
 }
+
 /* =========================
-   PROJECT HOVER OVERLAY
+   TOUCH DEVICES
 ========================= */
 
-.gallery-item {
-    position: relative;
-}
-
-.project-overlay {
-    position: absolute;
-    inset: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: rgba(52, 31, 53, 0.0);
-
-    opacity: 0;
-
-    transition:
-        opacity 0.45s ease,
-        background 0.45s ease;
-
-    pointer-events: none;
-}
-
-.gallery-item:hover .project-overlay {
-    opacity: 1;
-    background: rgba(52, 31, 53, 0.72);
-}
-
-.project-overlay p {
-    color: white;
-    background: transparent;
-
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    letter-spacing: 3px;
-
-    padding: 15px 25px;
-
-    transform: translateY(15px);
-
-    transition: transform 0.45s ease;
-}
-
-.gallery-item:hover .project-overlay p {
-    transform: translateY(0);
-}
-
-/* TOUCH DEVICES */
-
 @media (hover: none) {
+
     .project-overlay {
         opacity: 1;
         background: linear-gradient(
             transparent,
-            rgba(52, 31, 53, 0.7)
+            rgba(52,31,53,0.7)
         );
         align-items: flex-end;
     }
@@ -665,83 +890,65 @@ footer span {
     }
 }
 /* =========================
-   SPACIO PDF CARDS
+   PDF CIRCLE FINAL FIX
 ========================= */
 
-.gallery-item .pdf-card {
-    min-height: 260px;
-    width: 100%;
-    padding: 30px 20px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-
-    text-decoration: none;
-
-    background: linear-gradient(
-        145deg,
-        #FFFFFF,
-        #E8DDE9
-    );
-
-    color: var(--plum);
-
-    transition: 0.45s ease;
-}
-
-.pdf-icon {
-    width: 65px;
-    height: 75px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 1px solid var(--mauve);
-    border-radius: 8px;
-
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 2px;
-
-    color: var(--mauve);
-
-    transition: 0.45s ease;
-}
-
-.gallery-item .pdf-name {
-    padding: 0;
-
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    text-align: center;
-
-    color: var(--plum);
+.gallery-item:has(.pdf-card) {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    border-radius: 50%;
+    overflow: hidden;
     background: transparent;
-
-    letter-spacing: 1px;
+    border: none;
+    box-shadow: none;
 }
 
-.pdf-action {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: var(--mauve);
-
-    transition: 0.4s ease;
+/* إلغاء التأثير المربع */
+.gallery-item:has(.pdf-card) .project-overlay {
+    display: none;
 }
 
-.gallery-item:hover .pdf-card {
+/* الدائرة الرئيسية */
+.gallery-item .pdf-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #FFFFFF, #E8DDE9);
+    color: var(--plum);
+}
+
+/* أيقونة PDF */
+.gallery-item .pdf-icon {
+    border-radius: 50%;
+    width: 75px;
+    height: 75px;
     background: var(--plum);
+    color: white;
+    border: 1px solid var(--plum);
+}
+
+/* اسم المشروع */
+.gallery-item .pdf-name {
+    color: var(--plum);
+    font-size: 27px;
+}
+
+/* عبارة فتح المشروع */
+.gallery-item .pdf-action {
+    color: var(--mauve);
+}
+
+/* تأثير المرور */
+.gallery-item:hover .pdf-card {
+    background: linear-gradient(145deg, #503551, #341F35);
 }
 
 .gallery-item:hover .pdf-icon {
+    background: white;
+    color: var(--plum);
     border-color: white;
-    color: white;
-    transform: translateY(-5px);
 }
 
 .gallery-item:hover .pdf-name {
@@ -750,63 +957,4 @@ footer span {
 
 .gallery-item:hover .pdf-action {
     color: var(--mist);
-    letter-spacing: 4px;
-}
-/* =========================
-   SPACIO VIDEO PREVIEW
-========================= */
-
-.video-wrapper {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    background: var(--plum);
-}
-
-.video-wrapper video {
-    display: block;
-    width: 100%;
-    height: auto;
-    background: var(--plum);
-}
-
-.video-play-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 65px;
-    height: 65px;
-    border: 1px solid rgba(255,255,255,0.7);
-    border-radius: 50%;
-    background: rgba(52,31,53,0.75);
-    color: white;
-    font-size: 23px;
-    cursor: pointer;
-    transition: 0.35s ease;
-}
-
-.video-play-btn:hover {
-    background: white;
-    color: var(--plum);
-    transform: translate(-50%, -50%) scale(1.12);
-}
-
-.video-play-btn.playing {
-    opacity: 0;
-}
-
-.video-wrapper:hover .video-play-btn.playing {
-    opacity: 1;
-}
-
-.video-title {
-    padding: 17px 18px;
-    margin: 0;
-    color: var(--plum);
-    background: white;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 1px;
 }
