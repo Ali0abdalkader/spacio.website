@@ -316,49 +316,49 @@ body {
 .decor-categories button:nth-child(1) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/living.jpg");
+        url("living.jpg");
 }
 
 .decor-categories button:nth-child(2) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/master-bedroom.jpg");
+        url("master-bedroom.jpg");
 }
 
 .decor-categories button:nth-child(3) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/bedroom.jpg");
+        url("bedroom.jpg");
 }
 
 .decor-categories button:nth-child(4) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/kitchen.jpg");
+        url("kitchen.jpg");
 }
 
 .decor-categories button:nth-child(5) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/bathroom.jpg");
+        url("bathroom.jpg");
 }
 
 .decor-categories button:nth-child(6) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/guests.jpg");
+        url("guests.jpg");
 }
 
 .decor-categories button:nth-child(7) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/dining.jpg");
+        url("dining.jpg");
 }
 
 .decor-categories button:nth-child(8) {
     background-image:
         linear-gradient(rgba(107,76,109,0.65), rgba(107,76,109,0.65)),
-        url("assets/decor-categories/commercial.jpg");
+        url("commercial.jpg");
 }
 
 /* =========================
