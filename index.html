@@ -16,7 +16,7 @@
 
     <header class="header">
         <a href="#" class="logo-container" onclick="goHome()">
-            <img src="c:\Users\Hp\Desktop\SPACIO\assets\Spacio-logo.PNG" alt="SPACIO Logo">
+            <img src="assets/Spacio-logo.PNG" alt="SPACIO Logo">
         </a>
     </header>
 
@@ -92,9 +92,9 @@
 
             <div class="portfolio-header">
 
-                <button class="back-btn" onclick="goHome()">
-                    ← 
-                </button>
+               <button class="back-btn" onclick="goBackFromPortfolio()">
+    ←
+</button>
 
                 <p class="eyebrow">SPACIO CREATIVE COLLECTION</p>
 
@@ -104,7 +104,45 @@
 
             </div>
 
-            <div id="gallery" class="gallery"></div>
+          <!-- DECOR CATEGORIES -->
+
+<div id="decor-categories" class="decor-categories" hidden>
+
+    <button onclick="openDecorCategory('living')">
+        غرف معيشة
+    </button>
+
+    <button onclick="openDecorCategory('master-bedroom')">
+        غرف نوم أبوين
+    </button>
+
+    <button onclick="openDecorCategory('bedroom')">
+        غرف نوم
+    </button>
+
+    <button onclick="openDecorCategory('kitchen')">
+        مطابخ
+    </button>
+
+    <button onclick="openDecorCategory('bathroom')">
+        حمامات
+    </button>
+
+    <button onclick="openDecorCategory('guests')">
+        غرف استقبال / ضيوف
+    </button>
+
+    <button onclick="openDecorCategory('dining')">
+        غرف طعام
+    </button>
+
+    <button onclick="openDecorCategory('commercial')">
+        تجاري
+    </button>
+
+</div>
+
+<div id="gallery" class="gallery"></div>
 
         </section>
 
@@ -124,11 +162,21 @@
             ×
         </button>
 
-        <img id="lightbox-image"
-            src=""
-            alt="Project Preview">
+        <button class="lightbox-nav prev"
+            onclick="changeLightbox(-1)">
+            &#10094;
+        </button>
+
+        <div id="lightbox-media"></div>
+
+        <button class="lightbox-nav next"
+            onclick="changeLightbox(1)">
+            &#10095;
+        </button>
 
         <p id="lightbox-title"></p>
+
+        <p id="lightbox-counter"></p>
 
     </div>
 
