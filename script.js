@@ -8,8 +8,8 @@ let projects = {
     montage: []
 };
 let currentPortfolioCategory = null;
-let lightboxprojects = [];
-let currentlightboxindex = 0;
+let lightboxProjects = [];
+let currentLightboxIndex = 0;
 
 const categoryInfo = {
     design: {
@@ -81,13 +81,45 @@ function escapeHtml(value) {
     return div.innerHTML;
 
 }
+/* =========================
+   SPACIO NAVIGATION HISTORY
+========================= */
 
+let navigationHistory = [];
+let isHandlingPopState = false;
+history.replaceState(
+    {
+        spacio: true,
+        category: null,
+        subcategory: null
+    },
+    "",
+    window.location.pathname + window.location.search
+);
+function saveNavigationState(category, subcategory = null) {
+
+    const state = {
+        spacio: true,
+        category: category,
+        subcategory: subcategory
+    };
+
+    navigationHistory.push(state);
+
+    history.pushState(
+        state,
+        "",
+        window.location.pathname + window.location.search
+    );
+}
 /* =========================
    OPEN PORTFOLIO
 ========================= */
 
 async function openPage(category, subcategory = null) {
-
+if (!isHandlingPopState) {
+        saveNavigationState(category, subcategory);
+    }
     if (!categoryInfo[category]) return;
     currentPortfolioCategory = category;
     const home = document.getElementById("home");
@@ -392,4 +424,40 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "ArrowLeft") {
         changeLightbox(-1);
     }
+});
+/* =========================
+   HANDLE BROWSER BACK
+========================= */
+
+window.addEventListener("popstate", async function(event) {
+
+    if (document.getElementById("lightbox").classList.contains("active")) {
+        closeLightbox();
+    }
+
+    if (navigationHistory.length > 1) {
+
+        navigationHistory.pop();
+
+        const previousPage =
+            navigationHistory[navigationHistory.length - 1];
+
+        isHandlingPopState = true;
+
+        if (previousPage) {
+            await openPage(
+                previousPage.category,
+                previousPage.subcategory
+            );
+        }
+
+        isHandlingPopState = false;
+
+    } else {
+
+        navigationHistory = [];
+        goHome();
+
+    }
+
 });
