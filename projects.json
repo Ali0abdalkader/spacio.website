@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "APPLICATION",
+      "category": "design",
+      "file_path": "projects/design/application.pdf",
+      "file_type": "pdf"
+    },
+    {
+      "id": 2,
+      "title": "CAFE",
+      "category": "design",
+      "file_path": "projects/design/cafe.pdf",
+      "file_type": "pdf"
+    }
+  ]
+}
